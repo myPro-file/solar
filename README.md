@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solar Home Solutions
 
-## Getting Started
+A marketing website for a solar business with a home consultation booking form. When someone books a consultation, you receive an email notification via [Resend](https://resend.com).
 
-First, run the development server:
+## Features
+
+- Responsive landing page (hero, benefits, how it works)
+- Consultation booking form with validation
+- Email notifications to your inbox on each booking
+- Honeypot spam protection and rate limiting
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) 18+
+- A free [Resend](https://resend.com) account
+
+## Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure Resend
+
+1. Sign up at [resend.com](https://resend.com)
+2. Go to **API Keys** and create a new key
+3. Copy `.env.example` to `.env.local`:
+
+```bash
+copy .env.example .env.local
+```
+
+4. Edit `.env.local` and paste your API key:
+
+```env
+RESEND_API_KEY=re_your_actual_key
+NOTIFICATION_EMAIL=jatingupta291103@gmail.com
+```
+
+> **Note:** On the free tier, emails are sent from `onboarding@resend.dev`. To use your own domain, verify it in the Resend dashboard.
+
+### 3. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000), scroll to the consultation form, and submit a test booking. Check `jatingupta291103@gmail.com` for the notification email.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this project to GitHub
+2. Import the repo on [vercel.com](https://vercel.com)
+3. Add environment variables in project settings:
+   - `RESEND_API_KEY`
+   - `NOTIFICATION_EMAIL`
+4. Deploy
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  api/consultation/route.ts   # Handles form submissions & sends email
+  page.tsx                    # Main landing page
+components/
+  ConsultationForm.tsx        # Booking form
+  Header.tsx, Hero.tsx, ...   # Page sections
+lib/
+  validation.ts               # Zod schema
+  resend.ts                   # Email template helper
+  rate-limit.ts               # Simple in-memory rate limiter
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Test checklist
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Form shows validation errors for empty required fields
+- [ ] Successful submission shows thank-you message
+- [ ] Email arrives at `jatingupta291103@gmail.com` with all form details
+- [ ] Honeypot field (hidden) blocks bot submissions silently
